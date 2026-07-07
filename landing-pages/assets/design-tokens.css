@@ -1,0 +1,65 @@
+/*
+  src/styles/global.css — Sistema de diseño propio (Tailwind CSS v4).
+
+  ⚠️ Los valores de abajo son PLACEHOLDERS de estructura.
+  Cada uno se REEMPLAZA durante la fase de dirección de diseño
+  (references/design-direction.md). Si estos valores llegan a
+  producción tal cual, la dirección de diseño no se hizo.
+*/
+@import "tailwindcss";
+
+@theme {
+  /* ---- Color (derivar del brief, formato OKLCH) ---- */
+  --color-ink: oklch(22% 0.02 260);        /* texto — nunca #000 puro */
+  --color-ink-soft: oklch(45% 0.02 260);   /* texto secundario */
+  --color-surface: oklch(97% 0.005 90);    /* fondo — nunca #fff puro */
+  --color-surface-alt: oklch(93% 0.01 90); /* fondo de secciones alternas */
+  --color-accent: oklch(60% 0.19 30);      /* acento dominante (CTA) */
+  --color-accent-soft: oklch(90% 0.06 30); /* acento de apoyo */
+
+  /* ---- Tipografía (pairing display + texto, self-hosted) ---- */
+  --font-display: "REEMPLAZAR-DISPLAY", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "REEMPLAZAR-BODY", ui-sans-serif, system-ui, sans-serif;
+
+  /* Escala fluida — genera utilidades text-display, text-h2, etc. */
+  --text-display: clamp(2.75rem, 1.5rem + 5.5vw, 6rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.03em;
+  --text-h2: clamp(2rem, 1.3rem + 2.8vw, 3.5rem);
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.02em;
+  --text-lead: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  --text-lead--line-height: 1.5;
+  --text-label: 0.8125rem; /* etiquetas en mayúsculas */
+  --text-label--letter-spacing: 0.12em;
+
+  /* ---- Ritmo vertical de secciones ---- */
+  --spacing-section: clamp(5rem, 3rem + 8vw, 10rem);
+
+  /* ---- Movimiento (un solo lenguaje para toda la página) ---- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out-soft: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* Base mínima */
+body {
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background: var(--color-surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+::selection {
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
